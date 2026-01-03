@@ -1,4 +1,6 @@
 'use client'
+import { getApiBaseUrl } from '@/utils/api'
+
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
@@ -40,7 +42,7 @@ export default function TeacherDashboardPage() {
 
     const fetchClassrooms = async () => {
         try {
-            const res = await fetch('http://localhost:8000/api/classroom', {
+            const res = await fetch(`${getApiBaseUrl()}/api/classroom`, {
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
                 }
@@ -64,7 +66,7 @@ export default function TeacherDashboardPage() {
 
         setCreating(true)
         try {
-            const res = await fetch('http://localhost:8000/api/classroom', {
+            const res = await fetch(`${getApiBaseUrl()}/api/classroom`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('accessToken')}`,
